@@ -271,23 +271,23 @@ function drawSenateChipHearing(
   canvas.fillEllipse(sx(22), sy(26), sw(10), sh(14), '#CBD5E1', 0.7);
   canvas.fillRect(sx(12), sy(26), sw(20), sh(14), '#CBD5E1', 0.7);
 
-  // Witness figure at Senate hearing microphone (left-center)
-  const pScale = h / 106;
-  drawPerson(canvas, sx(28), sy(72), pScale * 1.05, '#0F172A', '#F1C27D', '#64748B', strokeW);
+  // Witness figure at Senate hearing microphone (positioned cleanly above bottom-left badge)
+  const pScale = h / 112;
+  drawPerson(canvas, sx(28), sy(61), pScale * 1.02, '#0F172A', '#F1C27D', '#64748B', strokeW);
   // Witness desk
-  canvas.fillRoundedRect(sx(8), sy(67), sw(42), sh(25), 4, '#92400E');
-  canvas.strokeRoundedRect(sx(8), sy(67), sw(42), sh(25), 4, strokeW, INK);
+  canvas.fillRoundedRect(sx(8), sy(56), sw(42), sh(18), 4, '#92400E');
+  canvas.strokeRoundedRect(sx(8), sy(56), sw(42), sh(18), 4, strokeW, INK);
   // Gooseneck microphone
   canvas.strokePolyline(
     [
-      { x: sx(38), y: sy(67) },
-      { x: sx(36), y: sy(52) },
-      { x: sx(32), y: sy(49) },
+      { x: sx(38), y: sy(56) },
+      { x: sx(36), y: sy(42) },
+      { x: sx(32), y: sy(39) },
     ],
     strokeW * 1.1,
     INK,
   );
-  canvas.fillCircle(sx(31.5), sy(48.5), 3.2, '#0F172A');
+  canvas.fillCircle(sx(31.5), sy(38.5), 3.2, '#0F172A');
 
   // Red dashed export-control gate down the center-right
   canvas.drawDashedLine(sx(56), sy(10), sx(56), sy(84), 2.0, '#DC2626', 5, 3);
@@ -334,39 +334,38 @@ function drawMideastGazaRiyadh(
   // Subtle vertical editorial split rule
   canvas.drawDashedLine(sx(52), sy(8), sx(52), sy(86), 1.3, '#94A3B8', 4, 3);
 
-  // LEFT HALF: Multinational Stabilization Force shield & peacekeepers in Rafah
+  // LEFT HALF: Multinational Stabilization Force shield & peacekeepers above badge
   canvas.fillPolygon(
     [
-      { x: sx(26), y: sy(12) },
-      { x: sx(42), y: sy(18) },
-      { x: sx(40), y: sy(40) },
-      { x: sx(26), y: sy(52) },
-      { x: sx(12), y: sy(40) },
-      { x: sx(10), y: sy(18) },
+      { x: sx(26), y: sy(8) },
+      { x: sx(41), y: sy(14) },
+      { x: sx(39), y: sy(34) },
+      { x: sx(26), y: sy(45) },
+      { x: sx(13), y: sy(34) },
+      { x: sx(11), y: sy(14) },
     ],
     '#0284C7',
   );
   canvas.strokePolyline(
     [
-      { x: sx(26), y: sy(12) },
-      { x: sx(42), y: sy(18) },
-      { x: sx(40), y: sy(40) },
-      { x: sx(26), y: sy(52) },
-      { x: sx(12), y: sy(40) },
-      { x: sx(10), y: sy(18) },
+      { x: sx(26), y: sy(8) },
+      { x: sx(41), y: sy(14) },
+      { x: sx(39), y: sy(34) },
+      { x: sx(26), y: sy(45) },
+      { x: sx(13), y: sy(34) },
+      { x: sx(11), y: sy(14) },
     ],
     strokeW,
     INK,
     { closed: true },
   );
-  // Olive-branch / star emblem inside shield
-  canvas.fillCircle(sx(26), sy(31), Math.min(sw(5.5), sh(8.5)), WHITE);
-  canvas.fillCircle(sx(26), sy(31), Math.min(sw(3), sh(4.5)), '#0284C7');
-  // 3 stylized peacekeeping figures below shield
-  const pScale = h / 145;
-  drawPerson(canvas, sx(16), sy(72), pScale, '#1E3A8A', '#E0AC69', '#0284C7', 1.2);
-  drawPerson(canvas, sx(28), sy(72), pScale, '#1E3A8A', '#C68642', '#0284C7', 1.2);
-  drawPerson(canvas, sx(40), sy(72), pScale, '#1E3A8A', '#F1C27D', '#0284C7', 1.2);
+  canvas.fillCircle(sx(26), sy(26), Math.min(sw(5.2), sh(8)), WHITE);
+  canvas.fillCircle(sx(26), sy(26), Math.min(sw(2.8), sh(4.2)), '#0284C7');
+  // 3 stylized peacekeeping figures cleanly visible above bottom badge
+  const pScale = h / 150;
+  drawPerson(canvas, sx(16), sy(65), pScale, '#1E3A8A', '#E0AC69', '#0284C7', 1.2);
+  drawPerson(canvas, sx(28), sy(65), pScale, '#1E3A8A', '#C68642', '#0284C7', 1.2);
+  drawPerson(canvas, sx(40), sy(65), pScale, '#1E3A8A', '#F1C27D', '#0284C7', 1.2);
 
   // RIGHT HALF: Riyadh glass office tower & missile interception arc
   canvas.fillRect(sx(52), sy(78), sw(48), sh(22), '#D97706', 0.35);
@@ -407,8 +406,8 @@ function drawCryptoQuantumDrop(
   for (let g = 1; g <= 3; g++) {
     canvas.drawLine(sx(6), sy(g * 22), sx(94), sy(g * 22), 0.9, '#FECACA');
   }
-  // Descending price bars (high on left -> plunging on right!)
-  const bars = [54, 48, 50, 38, 28, 18];
+  // Descending price bars (cleanly framed below top emblems)
+  const bars = [42, 38, 40, 30, 22, 14];
   for (let i = 0; i < bars.length; i++) {
     const bh = bars[i]!;
     const bx = sx(10 + i * 13);
@@ -418,10 +417,10 @@ function drawCryptoQuantumDrop(
   }
   // Sharp plunging red trendline + arrowhead
   const dropPts: Point2D[] = [
-    { x: sx(14), y: sy(24) },
-    { x: sx(30), y: sy(30) },
-    { x: sx(48), y: sy(26) },
-    { x: sx(66), y: sy(48) },
+    { x: sx(16), y: sy(34) },
+    { x: sx(34), y: sy(38) },
+    { x: sx(52), y: sy(34) },
+    { x: sx(70), y: sy(52) },
     { x: sx(86), y: sy(66) },
   ];
   canvas.strokePolyline(dropPts, strokeW * 1.6, '#B91C1C');
@@ -434,13 +433,17 @@ function drawCryptoQuantumDrop(
     '#B91C1C',
   );
 
-  // Golden Bitcoin coin emblem (top-left)
-  const cx = sx(19);
-  const cy = sy(22);
-  const cr = Math.min(sw(9.5), sh(15.5));
+  // Golden Bitcoin coin emblem with crisp vertical currency bars (top-left)
+  const cx = sx(18);
+  const cy = sy(21);
+  const cr = Math.min(sw(9.2), sh(15));
   canvas.fillCircle(cx, cy, cr, '#F59E0B');
   canvas.strokeCircle(cx, cy, cr, strokeW, INK);
-  canvas.strokeCircle(cx, cy, cr * 0.68, 1, '#FEF3C7');
+  canvas.drawLine(cx - 2.2, cy - cr * 0.56, cx - 2.2, cy + cr * 0.56, 1.5, WHITE);
+  canvas.drawLine(cx + 1.4, cy - cr * 0.56, cx + 1.4, cy + cr * 0.56, 1.5, WHITE);
+  canvas.drawLine(cx - 3.6, cy - cr * 0.34, cx + 3.4, cy - cr * 0.34, 1.4, WHITE);
+  canvas.drawLine(cx - 3.6, cy, cx + 3.8, cy, 1.4, WHITE);
+  canvas.drawLine(cx - 3.6, cy + cr * 0.34, cx + 3.4, cy + cr * 0.34, 1.4, WHITE);
 
   // Quantum atom + warning ring (top-right)
   const qx = sx(78);
@@ -780,36 +783,36 @@ function drawSudanQuadExit(
   _accent: string,
 ): void {
   fillSky(canvas, x, y, w, h, '#ECFDF5', '#FEF3C7');
-  // Four-seat round mediation table
-  canvas.fillEllipse(sx(46), sy(52), sw(24), sh(20), '#B45309');
-  canvas.strokePolyline(circlePoints(sx(46), sy(52), sw(24), sh(20), 28), strokeW, INK, { closed: true });
+  // Four-seat round mediation table positioned cleanly above bottom-left badge
+  canvas.fillEllipse(sx(45), sy(43), sw(22), sh(18), '#B45309');
+  canvas.strokePolyline(circlePoints(sx(45), sy(43), sw(22), sh(18), 28), strokeW, INK, { closed: true });
   // Stylized Nile Y-confluence map on table
   canvas.strokePolyline(
     [
-      { x: sx(46), y: sy(38) },
-      { x: sx(46), y: sy(52) },
-      { x: sx(39), y: sy(62) },
+      { x: sx(45), y: sy(30) },
+      { x: sx(45), y: sy(43) },
+      { x: sx(39), y: sy(53) },
     ],
     2.2,
     '#38BDF8',
   );
-  canvas.drawLine(sx(46), sy(52), sx(53), sy(62), 2.2, '#38BDF8');
+  canvas.drawLine(sx(45), sy(43), sx(51), sy(53), 2.2, '#38BDF8');
 
-  // 3 remaining Quad delegates around left/top/bottom of table
-  const pScale = h / 128;
-  drawPerson(canvas, sx(20), sy(56), pScale, '#1D4ED8', '#F1C27D', '#1E293B', 1.2);
-  drawPerson(canvas, sx(46), sy(33), pScale, '#15803D', '#C68642', '#0F172A', 1.2);
-  drawPerson(canvas, sx(62), sy(72), pScale, '#0F766E', '#E0AC69', '#334155', 1.2);
+  // 3 remaining Quad delegates around left/top/bottom-right of table
+  const pScale = h / 138;
+  drawPerson(canvas, sx(20), sy(49), pScale, '#1D4ED8', '#F1C27D', '#1E293B', 1.2);
+  drawPerson(canvas, sx(45), sy(26), pScale, '#15803D', '#C68642', '#0F172A', 1.2);
+  drawPerson(canvas, sx(66), sy(64), pScale, '#0F766E', '#E0AC69', '#334155', 1.2);
 
-  // 4th seat pushed back + bold red exit arrow on right (UAE departs Quad)
-  canvas.fillRoundedRect(sx(74), sy(36), sw(10), sh(18), 3, '#E2E8F0');
-  canvas.strokeRoundedRect(sx(74), sy(36), sw(10), sh(18), 3, 1.2, '#94A3B8');
-  canvas.drawLine(sx(70), sy(26), sx(90), sy(26), 2.4, '#DC2626');
+  // 4th seat pushed back + bold red exit arrow on upper-right (UAE departs Quad)
+  canvas.fillRoundedRect(sx(74), sy(32), sw(10), sh(17), 3, '#E2E8F0');
+  canvas.strokeRoundedRect(sx(74), sy(32), sw(10), sh(17), 3, 1.2, '#94A3B8');
+  canvas.drawLine(sx(70), sy(21), sx(90), sy(21), 2.4, '#DC2626');
   canvas.fillPolygon(
     [
-      { x: sx(94), y: sy(26) },
-      { x: sx(86), y: sy(19) },
-      { x: sx(86), y: sy(33) },
+      { x: sx(94), y: sy(21) },
+      { x: sx(86), y: sy(14) },
+      { x: sx(86), y: sy(28) },
     ],
     '#DC2626',
   );
@@ -852,10 +855,10 @@ function drawUkBbcReview(
     canvas.drawLine(sx(52), sy(ly), sx(76), sy(ly), 1.4, '#64748B');
   }
 
-  // Independent review magnifying glass over dossier
+  // Independent review magnifying glass over dossier (cleanly clear of badge)
   const mx = sx(74);
-  const my = sy(48);
-  const mr = Math.min(sw(11), sh(17));
+  const my = sy(40);
+  const mr = Math.min(sw(10.5), sh(16));
   canvas.drawLine(mx + mr * 0.65, my + mr * 0.65, mx + mr * 1.45, my + mr * 1.45, 3.2, INK);
   canvas.fillCircle(mx, my, mr, '#E0F2FE', 0.78);
   canvas.strokeCircle(mx, my, mr, strokeW * 1.35, INK);

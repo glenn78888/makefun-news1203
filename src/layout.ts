@@ -54,13 +54,13 @@ export function renderFrontPage(edition: EditionData, fonts: RenderFonts): Canva
 
   // --- 2. MASTHEAD + RED SUBTITLE + 6 KPI CARDS (Left) & MINI WORLD MAP (Top-Right) ---
   const mapW = 248;
-  const mapH = 112;
+  const mapH = 108;
   const mapX = WIDTH - MARGIN_X - mapW;
-  const mapY = 12;
+  const mapY = 11;
   const leftW = mapX - MARGIN_X - 10; // 742px
 
   // Masthead date (title case bold serif, NEVER all-caps)
-  canvas.drawText(edition.dateHeading, MARGIN_X, 11, {
+  canvas.drawText(edition.dateHeading, MARGIN_X, 10, {
     font: fonts.serif,
     size: 28,
     color: INK_DARK,
@@ -73,8 +73,8 @@ export function renderFrontPage(edition: EditionData, fonts: RenderFonts): Canva
   const statsTextW = fonts.sans.measureText(statsLabel, statsSize, statsBold);
   const statsPillW = statsTextW + 16;
   const statsPillX = MARGIN_X + leftW - statsPillW;
-  canvas.fillRoundedRect(statsPillX, 17, statsPillW, 21, 3.5, INK_DARK);
-  canvas.drawText(statsLabel, statsPillX + 8, 19.5, {
+  canvas.fillRoundedRect(statsPillX, 16, statsPillW, 21, 3.5, INK_DARK);
+  canvas.drawText(statsLabel, statsPillX + 8, 18.5, {
     font: fonts.sans,
     size: statsSize,
     color: '#FFFFFF',
@@ -84,17 +84,17 @@ export function renderFrontPage(edition: EditionData, fonts: RenderFonts): Canva
   // Red subtitle naming the three leads
   const subStyle = { font: fonts.sans, size: 12, color: RED_ACCENT, bold: 0.035 };
   const subFitted = canvas.fitText(edition.redSubtitle, leftW, subStyle);
-  canvas.drawText(subFitted, MARGIN_X, 46, subStyle);
+  canvas.drawText(subFitted, MARGIN_X, 45, subStyle);
 
   // Thin divider under subtitle
-  canvas.fillRect(MARGIN_X, 63, leftW, 1, BORDER_SUBTLE);
+  canvas.fillRect(MARGIN_X, 61, leftW, 1, BORDER_SUBTLE);
 
-  // 6 KPI stat cards (y = 68..122, height 54px)
+  // 6 KPI stat cards (y = 66..117, height 51px)
   const kpiCount = Math.min(6, edition.kpis.length);
   const kpiGap = 6;
   const kpiW = (leftW - kpiGap * (kpiCount - 1)) / kpiCount;
-  const kpiY = 68;
-  const kpiH = 54;
+  const kpiY = 66;
+  const kpiH = 51;
   for (let i = 0; i < kpiCount; i++) {
     const kpi = edition.kpis[i]!;
     const kx = MARGIN_X + i * (kpiW + kpiGap);
@@ -107,7 +107,7 @@ export function renderFrontPage(edition: EditionData, fonts: RenderFonts): Canva
       size: 17,
       color: INK_DARK,
     });
-    canvas.drawText(valFitted, kx + kpiW * 0.5, kpiY + 9, {
+    canvas.drawText(valFitted, kx + kpiW * 0.5, kpiY + 8, {
       font: fonts.serif,
       size: 17,
       color: INK_DARK,
@@ -120,7 +120,7 @@ export function renderFrontPage(edition: EditionData, fonts: RenderFonts): Canva
       color: INK_MUTED,
       bold: 0.03,
     });
-    canvas.drawText(lblFitted, kx + kpiW * 0.5, kpiY + 34, {
+    canvas.drawText(lblFitted, kx + kpiW * 0.5, kpiY + 32, {
       font: fonts.sans,
       size: 11,
       color: INK_MUTED,
@@ -136,29 +136,29 @@ export function renderFrontPage(edition: EditionData, fonts: RenderFonts): Canva
   ];
   drawMiniWorldMap(canvas, fonts.sans, mapX, mapY, mapW, mapH, mapPins);
 
-  // --- 3. COLOR-CODED REGION TAGS ROW (y = 128..147, height 19px) ---
-  drawRegionStrip(canvas, fonts.sans, MARGIN_X, 128, INNER_W, 19, regionCounts);
+  // --- 3. COLOR-CODED REGION TAGS ROW (y = 122..141, height 19px) ---
+  drawRegionStrip(canvas, fonts.sans, MARGIN_X, 122, INNER_W, 19, regionCounts);
 
-  // --- 4. HORIZONTAL TIMELINE: THURSDAY IN UTC (y = 151..175, height 24px) ---
-  drawTimelineStrip(canvas, fonts.sans, MARGIN_X, 151, INNER_W, 24, edition);
+  // --- 4. HORIZONTAL TIMELINE: THURSDAY IN UTC (y = 145..168, height 23px) ---
+  drawTimelineStrip(canvas, fonts.sans, MARGIN_X, 145, INNER_W, 23, edition);
 
-  // --- 5. THREE LEAD STORY CARDS (y = 180..416, height 236px) ---
+  // --- 5. THREE LEAD STORY CARDS (y = 172..404, height 232px) ---
   const leadGap = 11;
   const leadW = (INNER_W - leadGap * 2) / 3; // 326px
-  const leadY = 180;
-  const leadH = 236;
+  const leadY = 172;
+  const leadH = 232;
   for (let i = 0; i < Math.min(3, edition.leads.length); i++) {
     const lx = MARGIN_X + i * (leadW + leadGap);
     drawLeadCard(canvas, fonts, lx, leadY, leadW, leadH, edition.leads[i]!);
   }
 
-  // --- 6. TEN NUMBERED ILLUSTRATION CARDS (2 rows x 5 cols, y = 422..752) ---
+  // --- 6. TEN NUMBERED ILLUSTRATION CARDS (2 rows x 5 cols, y = 410..737) ---
   const cols = 5;
   const colGap = 10;
-  const rowGap = 8;
+  const rowGap = 7;
   const cardW = (INNER_W - colGap * (cols - 1)) / cols; // 192px
-  const cardH = 161;
-  const gridStartY = 422;
+  const cardH = 160;
+  const gridStartY = 410;
   for (let i = 0; i < Math.min(10, edition.cards.length); i++) {
     const row = Math.floor(i / cols);
     const col = i % cols;
@@ -167,11 +167,11 @@ export function renderFrontPage(edition: EditionData, fonts: RenderFonts): Canva
     drawNumberedCard(canvas, fonts, cx, cy, cardW, cardH, edition.cards[i]!);
   }
 
-  // --- 7. THREE-COLUMN WORLD IN BRIEF (y = 758..976, height 218px) ---
-  drawBriefsSection(canvas, fonts, MARGIN_X, 758, INNER_W, 218, edition.briefs);
+  // --- 7. THREE-COLUMN WORLD IN BRIEF (y = 743..975, height 232px) ---
+  drawBriefsSection(canvas, fonts, MARGIN_X, 743, INNER_W, 232, edition.briefs);
 
-  // --- 8. DATE VERIFICATION & FOOTER (y = 980..1019, height 39px) ---
-  drawFooter(canvas, fonts.sans, MARGIN_X, 980, INNER_W, 38, edition);
+  // --- 8. DATE VERIFICATION & FOOTER (y = 979..1019, height 40px) ---
+  drawFooter(canvas, fonts.sans, MARGIN_X, 979, INNER_W, 40, edition);
 
   return canvas;
 }
@@ -188,38 +188,38 @@ function drawRegionStrip(
   const active = REGION_ORDER.filter((r) => (counts.get(r) ?? 0) > 0);
   if (active.length === 0) return;
 
-  // Measure each pill's natural width so all 13 fit cleanly across 1000px
+  // Measure each pill's natural width so all 13 fit cleanly with generous dot clearance
   const items = active.map((r) => {
     const st = REGION_STYLES[r];
     const text = `${st.label} ${counts.get(r)}`;
     const tw = sansFont.measureText(text, 11, 0.042);
-    return { key: r, style: st, text, pillW: tw + 15 };
+    return { key: r, style: st, text, pillW: tw + 18 };
   });
 
   const totalNatural = items.reduce((acc, it) => acc + it.pillW, 0);
-  const gap = Math.max(3, Math.min(7, (w - totalNatural) / Math.max(1, items.length - 1)));
+  const gap = Math.max(2.5, Math.min(7, (w - totalNatural) / Math.max(1, items.length - 1)));
   const totalUsed = totalNatural + gap * (items.length - 1);
-  const scaleX = totalUsed > w ? (w - 3 * (items.length - 1)) / totalNatural : 1;
+  const scaleX = totalUsed > w ? (w - 2.5 * (items.length - 1)) / totalNatural : 1;
 
   let curX = x;
   for (const it of items) {
     const pw = it.pillW * scaleX;
     canvas.fillRoundedRect(curX, y, pw, h, 3, it.style.tint);
     canvas.strokeRoundedRect(curX, y, pw, h, 3, 0.9, it.style.color, 0.55);
-    canvas.fillCircle(curX + 6.5, y + h * 0.5, 3, it.style.color);
-    const label = canvas.fitText(it.text, pw - 13, {
+    canvas.fillCircle(curX + 6.2, y + h * 0.5, 2.7, it.style.color);
+    const label = canvas.fitText(it.text, pw - 14.5, {
       font: sansFont,
       size: 11,
       color: INK_DARK,
       bold: 0.042,
     });
-    canvas.drawText(label, curX + 12, y + 2.5, {
+    canvas.drawText(label, curX + 12.2, y + 2.5, {
       font: sansFont,
       size: 11,
       color: INK_DARK,
       bold: 0.042,
     });
-    curX += pw + (scaleX < 1 ? 3 : gap);
+    curX += pw + (scaleX < 1 ? 2.5 : gap);
   }
 }
 
@@ -327,10 +327,10 @@ function drawLeadCard(
     align: 'right',
   });
 
-  // Big editorial illustration (314 x 116)
+  // Big editorial illustration (314 x 113)
   const pad = 6;
-  const artY = y + 26;
-  const artH = 116;
+  const artY = y + 25;
+  const artH = 113;
   drawIllustration({
     canvas,
     sansFont: fonts.sans,
@@ -398,10 +398,12 @@ function drawNumberedCard(
   canvas.strokeRoundedRect(x, y, w, h, 3.5, 1, BORDER_LIGHT);
   canvas.fillRect(x + 1, y + 1, w - 2, 2.5, st.color);
 
-  // Header: number badge + region tag
-  const hdrY = y + 6;
-  canvas.fillCircle(x + 12, hdrY + 6.5, 7, st.color);
-  canvas.drawText(String(story.num), x + 12, hdrY + 0.0, {
+  // Header: crisp pill badge (adapts cleanly for 2-digit numbers 10..13) + region tag
+  const hdrY = y + 5.5;
+  const badgeW = story.num >= 10 ? 19.5 : 14.5;
+  const badgeH = 14;
+  canvas.fillRoundedRect(x + 5, hdrY, badgeW, badgeH, 7, st.color);
+  canvas.drawText(String(story.num), x + 5 + badgeW * 0.5, hdrY + 0.5, {
     font: fonts.sans,
     size: 11,
     color: '#FFFFFF',
@@ -409,7 +411,7 @@ function drawNumberedCard(
     align: 'center',
   });
 
-  canvas.drawText(st.label.toUpperCase(), x + 22, hdrY + 0.5, {
+  canvas.drawText(st.label.toUpperCase(), x + 5 + badgeW + 4.5, hdrY + 0.8, {
     font: fonts.sans,
     size: 11,
     color: st.color,
@@ -493,8 +495,8 @@ function drawBriefsSection(
     align: 'right',
   });
 
-  const bodyY = y + headerH + 4;
-  const bodyH = h - headerH - 5;
+  const bodyY = y + headerH + 3;
+  const bodyH = h - headerH - 6;
   const cols = 3;
   const colGap = 11;
   const colW = (w - colGap * (cols - 1)) / cols; // 326px

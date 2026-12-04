@@ -115,8 +115,8 @@ export function drawMiniWorldMap(
   }
 
   // Compute deterministic non-overlapping pin positions
-  const pinR = 7.2;
-  const minDist = pinR * 2.08;
+  const pinR = 7.4;
+  const minDist = 16.4;
   const placed = pins.map((p) => {
     const tx = lonToX(p.lon, x, w);
     const ty = latToY(p.lat, y, h);
@@ -124,12 +124,12 @@ export function drawMiniWorldMap(
       pin: p,
       tx,
       ty,
-      px: clamp(tx, x + pinR + 2, x + w - pinR - 2),
-      py: clamp(ty, y + pinR + 2, y + h - pinR - 2),
+      px: clamp(tx, x + 10, x + w - 10),
+      py: clamp(ty, y + 9, y + h - 9),
     };
   });
 
-  for (let iter = 0; iter < 30; iter++) {
+  for (let iter = 0; iter < 36; iter++) {
     for (let i = 0; i < placed.length; i++) {
       for (let j = i + 1; j < placed.length; j++) {
         const a = placed[i]!;
@@ -157,8 +157,8 @@ export function drawMiniWorldMap(
     for (const p of placed) {
       p.px += (p.tx - p.px) * 0.06;
       p.py += (p.ty - p.py) * 0.06;
-      p.px = clamp(p.px, x + pinR + 2, x + w - pinR - 2);
-      p.py = clamp(p.py, y + pinR + 2, y + h - pinR - 2);
+      p.px = clamp(p.px, x + 10, x + w - 10);
+      p.py = clamp(p.py, y + 9, y + h - 9);
     }
   }
 
@@ -170,14 +170,22 @@ export function drawMiniWorldMap(
     }
   }
 
-  // Draw numbered pins (>= 11px crisp white bold numerals)
+  // Draw numbered pins (rounded pill for 2-digit numbers so numerals never clip)
   for (const p of placed) {
     const col = REGION_STYLES[p.pin.region].color;
-    canvas.fillCircle(p.px, p.py, pinR + 1.1, '#FFFFFF');
-    canvas.fillCircle(p.px, p.py, pinR, col);
+    const isTwoDigit = p.pin.num >= 10;
+    if (isTwoDigit) {
+      const pw = 18.4;
+      const ph = 14.6;
+      canvas.fillRoundedRect(p.px - pw * 0.5 - 1.1, p.py - ph * 0.5 - 1.1, pw + 2.2, ph + 2.2, 8.2, '#FFFFFF');
+      canvas.fillRoundedRect(p.px - pw * 0.5, p.py - ph * 0.5, pw, ph, 7.2, col);
+    } else {
+      canvas.fillCircle(p.px, p.py, pinR + 1.1, '#FFFFFF');
+      canvas.fillCircle(p.px, p.py, pinR, col);
+    }
     const numStr = String(p.pin.num);
     const numSize = 11;
-    canvas.drawText(numStr, p.px, p.py - numSize * 0.62, {
+    canvas.drawText(numStr, p.px, p.py - numSize * 0.6, {
       font: sansFont,
       size: numSize,
       color: '#FFFFFF',
