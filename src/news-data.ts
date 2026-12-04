@@ -25,21 +25,19 @@ export type RegionKey =
 export type ReliabilityCode = 'C' | 'O' | 'R'; // C = Confirmed multi-wire, O = Official/govt, R = Single wire/local
 
 export type IllustrationScene =
-  | 'summit_treaty'
-  | 'parliament_vote'
-  | 'central_bank'
-  | 'conflict_strike'
-  | 'quake_storm'
-  | 'energy_climate'
-  | 'tech_ai_chip'
-  | 'space_launch'
-  | 'shipping_trade'
+  | 'kyiv_strike_diplomacy'
+  | 'senate_chip_hearing'
+  | 'mideast_gaza_riyadh'
+  | 'crypto_quantum_drop'
+  | 'france_haiti_vote'
   | 'court_verdict'
-  | 'health_bio'
-  | 'protest_civic'
-  | 'sports_culture'
-  | 'aviation_rail'
-  | 'election_ballot';
+  | 'nepal_flood_toll'
+  | 'venezuela_return'
+  | 'canada_parliament'
+  | 'sudan_quad_exit'
+  | 'uk_bbc_review'
+  | 'shipping_trade'
+  | 'space_flyby';
 
 export interface RegionStyle {
   key: RegionKey;
@@ -173,7 +171,7 @@ export const EDITION: EditionData = {
       location: 'Kyiv / Berlin',
       source: 'Guardian · Pravda',
       reliability: 'C',
-      scene: 'conflict_strike',
+      scene: 'kyiv_strike_diplomacy',
       statOverlay: '4 KILLED · 26+ HURT',
       headline: 'Russian strike hits Kyiv mall; Berlin summons Moscow envoy',
       whyItMatters: 'Daytime Obolon blast follows German Embassy damage, drawing Europe-wide escalation warnings.',
@@ -186,10 +184,10 @@ export const EDITION: EditionData = {
       location: 'Washington',
       source: 'Guardian · PBS',
       reliability: 'C',
-      scene: 'tech_ai_chip',
+      scene: 'senate_chip_hearing',
       statOverlay: 'SENATE HEARING',
       headline: 'Nvidia CEO Jensen Huang grilled by Senate on China chips',
-      whyItMatters: 'Concedes smuggled AI chips reached China via supply chains, testing US export curbs and markets.',
+      whyItMatters: 'Concedes smuggled AI chips reached China, testing US export controls and tech markets.',
       lat: 38.89,
       lon: -77.01,
     },
@@ -199,7 +197,7 @@ export const EDITION: EditionData = {
       location: 'Rafah / Riyadh',
       source: 'Guardian · ToI',
       reliability: 'C',
-      scene: 'summit_treaty',
+      scene: 'mideast_gaza_riyadh',
       statOverlay: '500 ISF TROOPS',
       headline: 'US sets 60-day Gaza troop plan; missile hits Riyadh tower',
       whyItMatters: 'First multinational Rafah base nears launch as Houthi missile debris injures 4 in central Riyadh.',
@@ -214,7 +212,7 @@ export const EDITION: EditionData = {
       location: 'New York',
       source: 'WaPo · AJ',
       reliability: 'C',
-      scene: 'central_bank',
+      scene: 'crypto_quantum_drop',
       statOverlay: 'BTC < $52,000',
       headline: 'Bitcoin hits 2-yr low after NSA post-quantum alert',
       lat: 40.71,
@@ -226,7 +224,7 @@ export const EDITION: EditionData = {
       location: 'Paris',
       source: 'Nouvelliste · HL',
       reliability: 'C',
-      scene: 'parliament_vote',
+      scene: 'france_haiti_vote',
       statOverlay: '134–0 VOTE',
       headline: 'France Assembly votes to review 1825 Haiti debt',
       lat: 48.86,
@@ -250,7 +248,7 @@ export const EDITION: EditionData = {
       location: 'Kathmandu',
       source: 'SA Herald',
       reliability: 'O',
-      scene: 'quake_storm',
+      scene: 'nepal_flood_toll',
       statOverlay: '3,915 DEAD',
       headline: 'Nepal declares 3,915 flood missing deceased',
       lat: 27.71,
@@ -262,7 +260,7 @@ export const EDITION: EditionData = {
       location: 'Caracas',
       source: 'AP · AJ',
       reliability: 'C',
-      scene: 'aviation_rail',
+      scene: 'venezuela_return',
       statOverlay: 'EXILE ENDS',
       headline: "Venezuela's Edmundo González returns from Spain",
       lat: 10.48,
@@ -274,7 +272,7 @@ export const EDITION: EditionData = {
       location: 'Ottawa',
       source: 'CTV · Narwhal',
       reliability: 'C',
-      scene: 'election_ballot',
+      scene: 'canada_parliament',
       statOverlay: '169–153 PASS',
       headline: "PM Carney's Bill C-39 clears House of Commons",
       lat: 45.42,
@@ -286,7 +284,7 @@ export const EDITION: EditionData = {
       location: 'Khartoum',
       source: 'ToI · AllAfrica',
       reliability: 'C',
-      scene: 'protest_civic',
+      scene: 'sudan_quad_exit',
       statOverlay: 'QUITS QUAD',
       headline: 'UAE exits 4-nation Sudan peace Quad mediation',
       lat: 15.5,
@@ -298,7 +296,7 @@ export const EDITION: EditionData = {
       location: 'London',
       source: 'Guardian · AN',
       reliability: 'C',
-      scene: 'sports_culture',
+      scene: 'uk_bbc_review',
       statOverlay: '1-YR REVIEW',
       headline: 'BBC launches Israel-Gaza news coverage review',
       lat: 51.51,
@@ -322,7 +320,7 @@ export const EDITION: EditionData = {
       location: 'Pasadena / Space',
       source: 'NASA',
       reliability: 'O',
-      scene: 'space_launch',
+      scene: 'space_flyby',
       statOverlay: '3,228 KM PASS',
       headline: 'NASA Europa Clipper nails Earth gravity assist',
       lat: 34.2,
