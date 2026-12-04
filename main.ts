@@ -20,7 +20,33 @@ function loadFont(path: string): TrueTypeFont {
   return new TrueTypeFont(path);
 }
 
+function validateEdition(edition: typeof EDITION): void {
+  const totalStories = edition.leads.length + edition.cards.length + edition.briefs.length;
+  const regions = new Set([
+    ...edition.leads.map((s) => s.region),
+    ...edition.cards.map((s) => s.region),
+    ...edition.briefs.map((s) => s.region),
+  ]);
+  if (edition.leads.length !== 3) {
+    throw new Error(`Expected 3 lead stories, got ${edition.leads.length}`);
+  }
+  if (edition.cards.length < 10 || edition.cards.length > 12) {
+    throw new Error(`Expected 10-12 numbered cards, got ${edition.cards.length}`);
+  }
+  if (totalStories < 45 || totalStories > 49) {
+    throw new Error(`Expected 45-49 total stories, got ${totalStories}`);
+  }
+  if (regions.size < 10) {
+    throw new Error(`Expected at least 10 regions, got ${regions.size}`);
+  }
+  if (/template/i.test(edition.editionNote) || /template/i.test(edition.redSubtitle)) {
+    throw new Error('Refusing to emit edition containing TEMPLATE placeholder text');
+  }
+}
+
 function main(): void {
+  validateEdition(EDITION);
+
   const serif = loadFont(SERIF_FONT_PATH);
   const sans = loadFont(SANS_FONT_PATH);
 

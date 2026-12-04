@@ -188,16 +188,16 @@ function drawRegionStrip(
   const active = REGION_ORDER.filter((r) => (counts.get(r) ?? 0) > 0);
   if (active.length === 0) return;
 
-  // Measure each pill's natural width so all 13 fit cleanly with generous dot clearance
+  // Measure each pill's exact natural width so all 13 align flush from x to x + w
   const items = active.map((r) => {
     const st = REGION_STYLES[r];
     const text = `${st.label} ${counts.get(r)}`;
     const tw = sansFont.measureText(text, 11, 0.042);
-    return { key: r, style: st, text, pillW: tw + 18 };
+    return { key: r, style: st, text, pillW: tw + 19.5 };
   });
 
   const totalNatural = items.reduce((acc, it) => acc + it.pillW, 0);
-  const gap = Math.max(2.5, Math.min(7, (w - totalNatural) / Math.max(1, items.length - 1)));
+  const gap = Math.max(2.5, (w - totalNatural) / Math.max(1, items.length - 1));
   const totalUsed = totalNatural + gap * (items.length - 1);
   const scaleX = totalUsed > w ? (w - 2.5 * (items.length - 1)) / totalNatural : 1;
 
@@ -206,14 +206,14 @@ function drawRegionStrip(
     const pw = it.pillW * scaleX;
     canvas.fillRoundedRect(curX, y, pw, h, 3, it.style.tint);
     canvas.strokeRoundedRect(curX, y, pw, h, 3, 0.9, it.style.color, 0.55);
-    canvas.fillCircle(curX + 6.2, y + h * 0.5, 2.7, it.style.color);
+    canvas.fillCircle(curX + 6.3, y + h * 0.5, 2.5, it.style.color);
     const label = canvas.fitText(it.text, pw - 14.5, {
       font: sansFont,
       size: 11,
       color: INK_DARK,
       bold: 0.042,
     });
-    canvas.drawText(label, curX + 12.2, y + 2.5, {
+    canvas.drawText(label, curX + 12.3, y + 2.5, {
       font: sansFont,
       size: 11,
       color: INK_DARK,
@@ -576,7 +576,7 @@ function drawFooter(
   const line1Style = { font: sansFont, size: 11, color: INK_DARK, bold: 0.03 };
   canvas.drawText(canvas.fitText(edition.dateCheckLine, w - 10, line1Style), x + 5, y + 5, line1Style);
 
-  const line2Style = { font: sansFont, size: 11, color: INK_MUTED };
+  const line2Style = { font: sansFont, size: 11, color: '#334155' };
   canvas.drawText(canvas.fitText(edition.footerLine, w - 10, line2Style), x + 5, y + 21, line2Style);
 }
 

@@ -267,9 +267,11 @@ function drawSenateChipHearing(
   for (let i = 0; i < 5; i++) {
     canvas.fillRect(sx(6 + i * 20), sy(6), sw(12), sh(72), '#FFFFFF', 0.55);
   }
-  // Subtle US Capitol dome silhouette top-left
-  canvas.fillEllipse(sx(22), sy(26), sw(10), sh(14), '#CBD5E1', 0.7);
-  canvas.fillRect(sx(12), sy(26), sw(20), sh(14), '#CBD5E1', 0.7);
+  // Crisp US Capitol dome silhouette top-left
+  canvas.fillEllipse(sx(22), sy(26), sw(10), sh(14), '#CBD5E1', 0.85);
+  canvas.strokePolyline(circlePoints(sx(22), sy(26), sw(10), sh(14), 20), 1.0, '#64748B', { closed: true });
+  canvas.fillRect(sx(12), sy(26), sw(20), sh(14), '#CBD5E1', 0.85);
+  canvas.drawLine(sx(22), sy(12), sx(22), sy(7), 1.3, '#475569');
 
   // Witness figure at Senate hearing microphone (positioned cleanly above bottom-left badge)
   const pScale = h / 112;
@@ -525,43 +527,53 @@ function drawCourtVerdict(
   strokeW: number,
   accent: string,
 ): void {
-  fillSky(canvas, x, y, w, h, '#FFF7ED', '#FFEDD5');
-  canvas.fillRect(sx(10), sy(8), sw(80), sh(64), '#FFFFFF', 0.85);
-  canvas.strokeRect(sx(10), sy(8), sw(80), sh(64), 1, '#FDBA74');
+  fillSky(canvas, x, y, w, h, '#FFF7ED', '#FED7AA');
+  canvas.fillRect(sx(8), sy(8), sw(84), sh(62), '#FFFFFF', 0.9);
+  canvas.strokeRect(sx(8), sy(8), sw(84), sh(62), 1.1, '#FB923C');
+  // Subtle Korean Taegeuk courtroom seal at top-center
+  canvas.fillCircle(sx(50), sy(14), Math.min(sw(4), sh(6)), '#DC2626');
+  canvas.fillEllipse(sx(50), sy(16), sw(3.6), sh(3), '#1D4ED8');
   // Balance scale column & base
-  canvas.drawLine(sx(50), sy(14), sx(50), sy(62), strokeW * 1.35, INK);
-  canvas.fillRoundedRect(sx(38), sy(58), sw(24), sh(7), 3, accent);
-  canvas.strokeRoundedRect(sx(38), sy(58), sw(24), sh(7), 3, strokeW, INK);
+  canvas.drawLine(sx(38), sy(20), sx(38), sy(61), strokeW * 1.4, INK);
+  canvas.fillRoundedRect(sx(27), sy(57), sw(22), sh(7), 3, accent);
+  canvas.strokeRoundedRect(sx(27), sy(57), sw(22), sh(7), 3, strokeW, INK);
   // Beam
-  canvas.drawLine(sx(24), sy(24), sx(76), sy(24), strokeW * 1.35, INK);
-  canvas.fillCircle(sx(50), sy(24), 3.8, '#F59E0B');
+  canvas.drawLine(sx(16), sy(28), sx(60), sy(28), strokeW * 1.4, INK);
+  canvas.fillCircle(sx(38), sy(28), 3.6, '#F59E0B');
 
   const drawPan = (px: number, py: number): void => {
-    canvas.drawLine(px, sy(24), px - sw(8), py, 1.1, INK);
-    canvas.drawLine(px, sy(24), px + sw(8), py, 1.1, INK);
+    canvas.drawLine(px, sy(28), px - sw(7), py, 1.1, INK);
+    canvas.drawLine(px, sy(28), px + sw(7), py, 1.1, INK);
     canvas.fillPolygon(
       [
-        { x: px - sw(10), y: py },
-        { x: px + sw(10), y: py },
-        { x: px + sw(7), y: py + sh(9) },
-        { x: px - sw(7), y: py + sh(9) },
+        { x: px - sw(9), y: py },
+        { x: px + sw(9), y: py },
+        { x: px + sw(6.5), y: py + sh(9) },
+        { x: px - sw(6.5), y: py + sh(9) },
       ],
       '#F59E0B',
     );
     canvas.strokePolyline(
       [
-        { x: px - sw(10), y: py },
-        { x: px + sw(10), y: py },
-        { x: px + sw(7), y: py + sh(9) },
-        { x: px - sw(7), y: py + sh(9) },
+        { x: px - sw(9), y: py },
+        { x: px + sw(9), y: py },
+        { x: px + sw(6.5), y: py + sh(9) },
+        { x: px - sw(6.5), y: py + sh(9) },
       ],
       strokeW,
       INK,
       { closed: true },
     );
   };
-  drawPan(sx(27), sy(42));
-  drawPan(sx(73), sy(42));
+  drawPan(sx(19), sy(44));
+  drawPan(sx(57), sy(44));
+
+  // Bold judicial gavel & sound block on right
+  canvas.fillRoundedRect(sx(68), sy(55), sw(20), sh(8), 2.5, '#92400E');
+  canvas.strokeRoundedRect(sx(68), sy(55), sw(20), sh(8), 2.5, strokeW, INK);
+  canvas.drawLine(sx(77), sy(36), sx(88), sy(52), 2.6, '#78350F');
+  canvas.fillRoundedRect(sx(69), sy(28), sw(16), sh(11), 3, '#B45309');
+  canvas.strokeRoundedRect(sx(69), sy(28), sw(16), sh(11), 3, strokeW, INK);
 }
 
 // 7. CARD 7 — Nepal declares 3,915 August flood missing deceased
