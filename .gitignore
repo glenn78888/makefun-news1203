@@ -1,0 +1,11 @@
+kit/
+AGY-OPENER.md
+BRIEF.md
+scratch/
+logs/
+out/
+.grade-local/
+node_modules/
+*.tar.gz
+*.tgz
+.DS_Store
